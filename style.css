@@ -2,25 +2,66 @@
 /* the styles would also be used in the other pages */
 body{
     font-family: ubuntu;
+    margin: 0; /* ADDED: removes default browser body margin */
 }
+
+/* ADDED: remove header spacing */
+header {
+       width: 100%;
+}
+
+.profileImage img {
+    width: 400px;      /* adjust this number to make it bigger or smaller */
+    height: auto;      /* keeps the image proportional */
+    display: block;    /* prevents weird spacing */
+    margin: 20px auto; /* centers the image */
+}
+#scrollTopBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 12px 18px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;      /* keeps long text readable */
+    z-index: 999;         /* ensures visibility */
+}
+
+header ul {
+    margin: 0;
+    padding: 0;
+    text-align: center; /* centers inline elements */
+}
+
 header a{
   text-decoration: none;
+  margin:0;
+  padding:0;
 }
-header ul a{
+
+header ul a {
     list-style: none;
-    float: left;
     text-align: center;
-    margin-right: 50px;
-    align-items: center;
-    margin-left: 100px;
     color: black;
+    margin: 0 25px;      /* NEW: even spacing on left & right */
+    padding: 0;
+    display: inline-block; /* keeps items centered */
 }
+
 header .current {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     color: black;
     text-underline-offset: 0.5em;
     border-radius: 5px;
+}
+
+/* ADDED: reduce gap between header and first heading */
+h1 {
+    margin-top: 20px; /* adjust this value to your liking */
 }
 
 .grid img{
@@ -47,7 +88,7 @@ header .current {
 
 .content a{
     text-decoration: none;
-    float: left;
+    display: inline-block;
     margin-bottom: 150px;
 }
 .content{
@@ -196,7 +237,7 @@ footer p{
     margin-top: -500px;
     color:black;
     writing-mode: vertical-rl;
-  text-orientation: upright;
+    text-orientation: upright;
 }
 .videos{
     margin-left: 200px;
