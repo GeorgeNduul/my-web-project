@@ -1,104 +1,828 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <link href='https://fonts.googleapis.com/css?family=Ubuntu' rel='stylesheet'>
-    <!--Making a favicon for my browser-->
-    <link rel="icon" type="image/x-icon" href="./images/android-chrome-192x192.png">
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore fashion media featuring Supreme, Chanel, Prada, Louis Vuitton, Versace and Ralph Lauren. Discover distinctive styles and creative fashion presentations.">
+
+    <title>Fashion Media | FASHION.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Favicon -->
+    <link
+        rel="icon"
+        type="image/png"
+        href="./images/android-chrome-192x192.png"
+    >
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
-    <script src="web.js"></script>
-    <title>FASHION.</title>
-<button id="scrollTopBtn">Go Back to Top page</button>
+
+    <!-- JavaScript -->
+    <script src="web.js" defer></script>
+
+    <!-- Page-Specific Responsive Styles -->
+    <style>
+
+        /* Global Settings */
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Ubuntu', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-wrap: break-word;
+        }
+
+        /* Navigation */
+
+        header {
+            width: 100%;
+        }
+
+        header nav {
+            width: 100%;
+        }
+
+        header nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px 24px;
+
+            width: 100%;
+            margin: 0;
+            padding: 20px;
+
+            list-style: none;
+        }
+
+        header nav li {
+            list-style: none;
+        }
+
+        header nav a {
+            display: inline-block;
+            font-family: 'Ubuntu', Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.5;
+            text-decoration: none;
+        }
+
+        header nav a.current {
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+
+        header nav a:focus-visible,
+        #scrollTopBtn:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 4px;
+        }
+
+        /* Main Page Layout */
+
+        .media-main {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        /* Media Introduction */
+
+        .description {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+
+        .description img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto 35px;
+            object-fit: contain;
+        }
+
+        .description h1 {
+            font-family: 'Ubuntu', Arial, sans-serif;
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: 0.15em;
+            margin: 25px 0;
+        }
+
+        .media-intro-text {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 10px;
+
+            font-family: 'Ubuntu', Arial, sans-serif;
+            font-size: clamp(15px, 1.5vw, 17px);
+            line-height: 1.9;
+            text-align: left;
+        }
+
+        .media-intro-text p {
+            margin: 0 0 20px;
+        }
+
+        /* Video Gallery */
+
+        .videos {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .brand-video-section {
+            width: 100%;
+            margin: 0 auto 65px;
+        }
+
+        .brand-video-section h2 {
+            font-family: 'Ubuntu', Arial, sans-serif;
+            font-size: clamp(22px, 4vw, 34px);
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.12em;
+            text-align: center;
+            margin: 0 0 30px;
+        }
+
+        .video-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            width: 100%;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .video-wrapper video {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 600px;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+
+        /* Back to Top */
+
+        .back-to-top-container {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #scrollTopBtn {
+            font-family: 'Ubuntu', Arial, sans-serif;
+            font-size: 14px;
+            padding: 10px 18px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+
+        footer {
+            width: 100%;
+            text-align: center;
+        }
+
+        footer .name {
+            font-family: 'Ubuntu', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Tablet Responsiveness */
+
+        @media screen and (max-width: 768px) {
+
+            header nav ul {
+                gap: 12px 18px;
+                padding: 18px 15px;
+            }
+
+            header nav a {
+                font-size: 14px;
+            }
+
+            .media-main {
+                padding: 25px 18px 45px;
+            }
+
+            .description {
+                margin-bottom: 45px;
+            }
+
+            .description img {
+                margin-bottom: 25px;
+            }
+
+            .media-intro-text {
+                padding: 0 5px;
+                line-height: 1.8;
+            }
+
+            .brand-video-section {
+                margin-bottom: 50px;
+            }
+
+            .video-list {
+                gap: 25px;
+            }
+        }
+
+        /* Mobile Responsiveness */
+
+        @media screen and (max-width: 480px) {
+
+            header nav ul {
+                gap: 10px 14px;
+                padding: 15px 10px;
+            }
+
+            header nav a {
+                font-size: 13px;
+            }
+
+            .media-main {
+                padding: 20px 15px 40px;
+            }
+
+            .description {
+                margin-bottom: 40px;
+            }
+
+            .description img {
+                margin-bottom: 20px;
+            }
+
+            .description h1 {
+                font-size: 30px;
+                letter-spacing: 0.1em;
+            }
+
+            .media-intro-text {
+                font-size: 15px;
+                line-height: 1.8;
+                padding: 0;
+            }
+
+            .brand-video-section {
+                margin-bottom: 45px;
+            }
+
+            .brand-video-section h2 {
+                font-size: 24px;
+                letter-spacing: 0.08em;
+                margin-bottom: 25px;
+            }
+
+            .video-list {
+                gap: 20px;
+            }
+
+            .video-wrapper video {
+                max-height: none;
+            }
+
+            footer .name {
+                font-size: 13px;
+            }
+        }
+
+        /* Reduced Motion */
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+    </style>
 
 </head>
+
 <body>
-    <header> 
-        <ul>
-        <a href="index.html"><h5> FASHION.</h5></a>
-        <a href="highfashion.html"><h5> High fashion</h5></a>
-        <a href="streetwear.html"><h5> Street wear</h5></a>
-        <a href="media.html" class="current"><h5> Media</h5></a>
-        <a href="summary.html"><h5> Summary</h5></a>
-        <a href="aboutme.html"><h5> George</h5></a>
-        </ul>
+
+    <!-- Header and Navigation -->
+
+    <header>
+
+        <nav aria-label="Main navigation">
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">
+                        FASHION.
+                    </a>
+                </li>
+
+                <li>
+                    <a href="highfashion.html">
+                        High Fashion
+                    </a>
+                </li>
+
+                <li>
+                    <a href="streetwear.html">
+                        Street Wear
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="media.html"
+                        class="current"
+                        aria-current="page"
+                    >
+                        Media
+                    </a>
+                </li>
+
+                <li>
+                    <a href="summary.html">
+                        Summary
+                    </a>
+                </li>
+
+                <li>
+                    <a href="aboutme.html">
+                        George
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
     </header>
-    <div class="description">
-        <img src="./images/mediaGrid.jpg" alt="grid of images">
-        <h1> M E D I A.</h1>
-        <h5>This section would showcase videos from some of my top brands.
-        The aim is to showcase the styles different brands have and how they are unique in their own sense.</h5>
-    </div>
 
-    <div class="videos">
-        <!-- Supreme -->
-        <h4> S U P R E M E.</h4>
-        <video class="supVid" autoplay muted loop width="1000px" height="600px" controls>
-            <source src="./videos/Supreme.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-        </video>
 
-        <video class="supVid" autoplay muted loop width="1000px" height="600px" controls>
-            <source src="./videos/Supreme1.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-        </video>
+    <!-- Main Content -->
 
-        <!-- Chanel -->
+    <main class="media-main">
 
-        <h4 class="chanel"> C H A N E L.</h4>
-        <video class="supVid" autoplay muted loop width="1000px" height="600px" controls>
-            <source src="./videos/Chanel.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-        </video>
+        <!-- Media Introduction -->
 
-        <!-- Prada -->
+        <section class="description" aria-labelledby="media-heading">
 
-        <h4> P R A D A.</h4>
-        <video class="supVid" autoplay muted loop width="1000px" height="600px" controls>
-            <source src="./videos/Prada.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-        </video>
+            <img
+                src="./images/mediaGrid.jpg"
+                alt="Collection of fashion imagery and designer styles"
+                fetchpriority="high"
+            >
 
-        <!-- Louis V -->
+            <h1 id="media-heading">
+                MEDIA.
+            </h1>
 
-        <h4 class="louisV"> L O U I S  V U I T T O N.</h4>
-        <video class="supVid" autoplay muted loop width="1000px" height="600px" controls>
-            <source src="./videos/LouiV.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-        </video>
+            <div class="media-intro-text">
 
-        <!-- Versace -->
+                <p>
+                    Fashion is a powerful form of
+                    visual communication, allowing
+                    designers and brands to express
+                    their creative identities through
+                    imagery, movement and storytelling.
+                </p>
 
-        <h4> V E R S A C E.</h4>
-        <video class="supVid" autoplay muted loop width="1000px" height="600px" controls>
-            <source src="./videos/Versace1.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-        </video>
+                <p>
+                    This section presents a selection
+                    of fashion videos featuring some
+                    of the brands that have influenced
+                    my appreciation of contemporary
+                    style. Each presentation offers
+                    an opportunity to explore
+                    distinctive design approaches,
+                    creative direction and brand identity.
+                </p>
 
-        <video class="supVid" autoplay muted loop width="1000px" height="600px" controls>
-            <source src="./videos/Versace2.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-        </video>
+                <p>
+                    From the cultural influence of
+                    streetwear to the sophistication
+                    of luxury fashion, these videos
+                    highlight the diversity and
+                    creativity that continue to
+                    shape the fashion industry.
+                </p>
 
-        <!-- Ralph Lauren -->
+            </div>
 
-        <h4 class="ralph"> R A L P H  L A U R E N.</h4>
-        <video class="supVid" autoplay muted loop width="1000px" height="600px" controls>
-            <source src="./videos/Ralph1.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-        </video>
+        </section>
 
-        <video class="supVid" autoplay muted loop width="1000px" height="600px" controls>
-            <source src="./videos/Ralph2.mp4" type="video/mp4">
-            Your browser does not support HTML video.
-        </video>
-    </div>
+
+        <!-- Fashion Video Gallery -->
+
+        <div class="videos">
+
+            <!-- Supreme -->
+
+            <section
+                class="brand-video-section"
+                aria-labelledby="supreme-heading"
+            >
+
+                <h2 id="supreme-heading">
+                    SUPREME.
+                </h2>
+
+                <div class="video-list">
+
+                    <div class="video-wrapper">
+
+                        <video
+                            class="supVid"
+                            controls
+                            muted
+                            playsinline
+                            preload="metadata"
+                            aria-label="Supreme fashion video one"
+                        >
+
+                            <source
+                                src="./videos/Supreme.mp4"
+                                type="video/mp4"
+                            >
+
+                            Your browser does not support HTML video.
+
+                        </video>
+
+                    </div>
+
+                    <div class="video-wrapper">
+
+                        <video
+                            class="supVid"
+                            controls
+                            muted
+                            playsinline
+                            preload="metadata"
+                            aria-label="Supreme fashion video two"
+                        >
+
+                            <source
+                                src="./videos/Supreme1.mp4"
+                                type="video/mp4"
+                            >
+
+                            Your browser does not support HTML video.
+
+                        </video>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Chanel -->
+
+            <section
+                class="brand-video-section"
+                aria-labelledby="chanel-heading"
+            >
+
+                <h2 id="chanel-heading" class="chanel">
+                    CHANEL.
+                </h2>
+
+                <div class="video-list">
+
+                    <div class="video-wrapper">
+
+                        <video
+                            class="supVid"
+                            controls
+                            muted
+                            playsinline
+                            preload="metadata"
+                            aria-label="Chanel fashion video"
+                        >
+
+                            <source
+                                src="./videos/Chanel.mp4"
+                                type="video/mp4"
+                            >
+
+                            Your browser does not support HTML video.
+
+                        </video>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Prada -->
+
+            <section
+                class="brand-video-section"
+                aria-labelledby="prada-heading"
+            >
+
+                <h2 id="prada-heading">
+                    PRADA.
+                </h2>
+
+                <div class="video-list">
+
+                    <div class="video-wrapper">
+
+                        <video
+                            class="supVid"
+                            controls
+                            muted
+                            playsinline
+                            preload="metadata"
+                            aria-label="Prada fashion video"
+                        >
+
+                            <source
+                                src="./videos/Prada.mp4"
+                                type="video/mp4"
+                            >
+
+                            Your browser does not support HTML video.
+
+                        </video>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Louis Vuitton -->
+
+            <section
+                class="brand-video-section"
+                aria-labelledby="louis-vuitton-heading"
+            >
+
+                <h2 id="louis-vuitton-heading" class="louisV">
+                    LOUIS VUITTON.
+                </h2>
+
+                <div class="video-list">
+
+                    <div class="video-wrapper">
+
+                        <video
+                            class="supVid"
+                            controls
+                            muted
+                            playsinline
+                            preload="metadata"
+                            aria-label="Louis Vuitton fashion video"
+                        >
+
+                            <source
+                                src="./videos/LouiV.mp4"
+                                type="video/mp4"
+                            >
+
+                            Your browser does not support HTML video.
+
+                        </video>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Versace -->
+
+            <section
+                class="brand-video-section"
+                aria-labelledby="versace-heading"
+            >
+
+                <h2 id="versace-heading">
+                    VERSACE.
+                </h2>
+
+                <div class="video-list">
+
+                    <div class="video-wrapper">
+
+                        <video
+                            class="supVid"
+                            controls
+                            muted
+                            playsinline
+                            preload="metadata"
+                            aria-label="Versace fashion video one"
+                        >
+
+                            <source
+                                src="./videos/Versace1.mp4"
+                                type="video/mp4"
+                            >
+
+                            Your browser does not support HTML video.
+
+                        </video>
+
+                    </div>
+
+                    <div class="video-wrapper">
+
+                        <video
+                            class="supVid"
+                            controls
+                            muted
+                            playsinline
+                            preload="metadata"
+                            aria-label="Versace fashion video two"
+                        >
+
+                            <source
+                                src="./videos/Versace2.mp4"
+                                type="video/mp4"
+                            >
+
+                            Your browser does not support HTML video.
+
+                        </video>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Ralph Lauren -->
+
+            <section
+                class="brand-video-section"
+                aria-labelledby="ralph-lauren-heading"
+            >
+
+                <h2 id="ralph-lauren-heading" class="ralph">
+                    RALPH LAUREN.
+                </h2>
+
+                <div class="video-list">
+
+                    <div class="video-wrapper">
+
+                        <video
+                            class="supVid"
+                            controls
+                            muted
+                            playsinline
+                            preload="metadata"
+                            aria-label="Ralph Lauren fashion video one"
+                        >
+
+                            <source
+                                src="./videos/Ralph1.mp4"
+                                type="video/mp4"
+                            >
+
+                            Your browser does not support HTML video.
+
+                        </video>
+
+                    </div>
+
+                    <div class="video-wrapper">
+
+                        <video
+                            class="supVid"
+                            controls
+                            muted
+                            playsinline
+                            preload="metadata"
+                            aria-label="Ralph Lauren fashion video two"
+                        >
+
+                            <source
+                                src="./videos/Ralph2.mp4"
+                                type="video/mp4"
+                            >
+
+                            Your browser does not support HTML video.
+
+                        </video>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Back to Top -->
+
+        <div class="back-to-top-container">
+
+            <button
+                id="scrollTopBtn"
+                type="button"
+            >
+                Back to Top
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
 
     <footer>
-       <p class="name"> ©️ George Nduul</p>
-      <!-- <div class="socials">
-        <a href="https://instagram.com/gnduul?igshid=OGQ5ZDc2ODk2ZA==" target="_blank"><img src="./images/instagram.png" alt=""></a>
-        <a class="snap" href="https://t.snapchat.com/H7L1BP1y" target="_blank"><img src="./images/snapchat.jpg" alt=""></a>
-       </div>
+
+        <p class="name">
+            &copy; George Nduul
+        </p>
+
     </footer>
-    -->
+
+
+    <!-- Back to Top Functionality -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const scrollTopButton =
+                document.getElementById("scrollTopBtn");
+
+            if (scrollTopButton) {
+
+                scrollTopButton.addEventListener("click", function () {
+
+                    const prefersReducedMotion =
+                        window.matchMedia(
+                            "(prefers-reduced-motion: reduce)"
+                        ).matches;
+
+                    window.scrollTo({
+                        top: 0,
+                        behavior: prefersReducedMotion ? "auto" : "smooth"
+                    });
+
+                });
+
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>

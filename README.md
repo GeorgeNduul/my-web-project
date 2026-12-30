@@ -1,7 +1,6 @@
 # FASHION. — Web Assignment Project
 
-This project is a multi‑page fashion website created as part of my Web Assignment (T0337312).  
-It explores different aspects of fashion including high fashion, streetwear, media, and personal style.
+This project is a multi‑page fashion website. It explores different aspects of fashion including high fashion, streetwear, media, and personal style.
 
 The website is fully built using **HTML**, **CSS**, and **JavaScript**, with a focus on clean layout, visual presentation, and user interaction.
 
@@ -42,13 +41,13 @@ The website is fully built using **HTML**, **CSS**, and **JavaScript**, with a f
 
 ## 👤 Author
 
-**George Terkurah‑Alkali Nduul**  
+**George Nduul**  
 Creator of the website and designer of the project concept.
 
 ---
 
 ## 📌 Purpose
 
-This project demonstrates my understanding of web development fundamentals and my passion for fashion.  
+This project demonstrates my understanding of web development fundamentals.  
 It combines creativity with technical skills to produce a clean, functional, and visually appealing website.
 
